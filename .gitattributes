@@ -1,0 +1,11 @@
+# Normalise line endings so files work from both Windows and WSL clones.
+* text=auto
+
+# Unix shell files must stay LF or bash/zsh will choke on \r
+zshrc       text eol=lf
+install     text eol=lf
+*.sh        text eol=lf
+*.conf.yaml text eol=lf
+
+# Windows-only files
+*.ps1       text eol=crlf
