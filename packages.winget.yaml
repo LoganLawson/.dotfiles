@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://aka.ms/configuration-dsc-schema/0.2
+#
+# My apps: the things I chose to install.
+# Apply:     winget configure -f packages.winget.yaml
+# Validate:  winget configure validate -f packages.winget.yaml
+# Preview:   winget configure show -f packages.winget.yaml
+#
+# Deliberately NOT listed here:
+#   - IT-managed apps (Intune / Company Portal): Office, Outlook, Teams, Edge,
+#     OneDrive, M365 Copilot, PDF-XChange Pro, Remote Help, Radmin, Lansweeper,
+#     DisplayLink driver. IT owns these; don't fight them.
+#   - Runtimes / dependencies (VC++ redists, UI.Xaml, WindowsAppRuntime,
+#     VCLibs, .NET Native, VSTOR, App Installer). Apps pull these in themselves.
+#   - Built-in Windows apps and drivers (not in winget anyway).
+
+properties:
+  configurationVersion: 0.2.0
+  resources:
+
+    # --- Browser ---------------------------------------------------------
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: zen
+      directives:
+        description: Zen Browser
+      settings:
+        id: Zen-Team.Zen-Browser
+        source: winget
+
+    # --- Window management -----------------------------------------------
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: glazewm
+      directives:
+        description: GlazeWM tiling window manager
+      settings:
+        id: glzr-io.glazewm
+        source: winget
+
+    # Zebar is installed, but it came bundled with GlazeWM rather than as its
+    # own winget package. Uncomment if you ever want to manage it separately.
+    # - resource: Microsoft.WinGet.DSC/WinGetPackage
+    #   id: zebar
+    #   directives:
+    #     description: Zebar status bar
+    #   settings:
+    #     id: glzr-io.zebar
+    #     source: winget
+
+    # --- Dev tools -------------------------------------------------------
+    # On a fresh machine Git is installed by hand first (to clone this repo):
+    #   winget install Git.Git
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: git
+      directives:
+        description: Git for Windows
+      settings:
+        id: Git.Git
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: vscode
+      directives:
+        description: Visual Studio Code (user install, Microsoft Store version you already have)
+      settings:
+        id: XP9KHM4BK9FZ7Q
+        source: msstore
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: terminal
+      directives:
+        description: Windows Terminal
+      settings:
+        id: Microsoft.WindowsTerminal
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: wsl
+      directives:
+        description: Windows Subsystem for Linux
+      settings:
+        id: Microsoft.WSL
+        source: winget
+
+    # --- Utilities -------------------------------------------------------
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: 7zip
+      directives:
+        description: 7-Zip
+      settings:
+        id: 7zip.7zip
+        source: winget
